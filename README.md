@@ -1,4 +1,4 @@
-# statod
+# geodesy
 Final project for ASEN 5519 Fall 2026 - Geodesy
 
 ## Repository Setup

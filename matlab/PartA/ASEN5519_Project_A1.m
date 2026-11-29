@@ -1,12 +1,22 @@
 %% ASEN5519 Project Part A1 Sander Cochran 11/28/2026
-% Load part A constants
+clc; clear; close all;
+
+%% Paths and constants
+scriptDir = fileparts(mfilename('fullpath'));
+repoDir   = fullfile(scriptDir, '..', '..');
+dataDir   = fullfile(repoDir, 'data');
+addpath(fullfile(repoDir, 'matlab', 'common'));
+addpath(genpath(fullfile(repoDir, 'matlab', 'shbundle-library')), '-end');
+
 const = getPartAConstants;
+
 %% A1. Earth's water cycle
 %% 1. and 2. Load monthly spherical harmonics, compute TVG
-graceDir = "GRACE_GRACE-FO_L2";
-[nm, delta_C, delta_S, t] = loadGraceL2(graceDir, RefMode="mean", CacheFile="grace_l2_raw.mat");
+graceDir = fullfile(dataDir, 'GRACE_GRACE-FO_L2');
+[nm, delta_C, delta_S, t] = loadGraceL2(graceDir, RefMode="mean", CacheFile=fullfile(dataDir, 'grace_l2_raw.mat'));
 % Compute delta_t referenced to t1
 delta_t = t - t(1);
+
 %% 3.Fit linear trend and sinusoid to TVG
 % Compute LS design matrix
 A = createTrendAnnualMatrix(delta_t, 1);
@@ -26,7 +36,7 @@ plotDegreeVariance(degrees, sigma_n_2, "A1.4. Degree Variance of GRACE TVG Linea
 
 %% 5. GIA
 % Plot map of geoid height rate due to GIA
-ncFile = 'Tellus_GIA_L3_PELTIER_ICE6G-D_1-DEG_v1.0.nc';
+ncFile = fullfile(dataDir, 'Tellus_GIA_L3_PELTIER_ICE6G-D_1-DEG_v1.0.nc');
 gia_raw = ncread(ncFile, 'GIA_geoid_rate_0km_smooth'); % Note this is 360 by 180 instead of 180 by 360
 gia_lat = ncread(ncFile, 'lat'); % Note this is -89.5 to +89.5 deg
 gia_lon = ncread(ncFile, 'lon');
@@ -58,7 +68,7 @@ S_tr_corr = S_tr_corr';
 nm_corr = nm_corr';
 
 %% 6. Compute and plot GIA corrected TVG trend
-PREM_LLN = importdata('PREM-LLNs-complete.dat');
+PREM_LLN = importdata(fullfile(dataDir, 'PREM-LLNs-complete.dat'));
 n_love = PREM_LLN.data(:,1);
 k_love = PREM_LLN.data(:,4);
 

@@ -14,7 +14,6 @@ const = getPartAConstants;
 %% 1. and 2. Load monthly SH coefficients, TVG referenced to first month (Apr 2002)
 [nm, delta_C, delta_S, t] = loadGraceL2(fullfile(dataDir, 'GRACE_GRACE-FO_L2'), ...
     RefMode="first", CacheFile=fullfile(dataDir, 'grace_l2_raw.mat'));
-fprintf('Loaded %d monthly solutions, %.3f to %.3f\n', numel(t), t(1), t(end));
 
 %% 3. GIA correction
 % GSHA of the ICE6G-D geoid height rate grid -> GIA TVG trend coefficients

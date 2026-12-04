@@ -55,6 +55,8 @@ plotSpatialMap(gia_lon, gia_lat, gia_grid, ...
 GIA_N_CS = gsha(gia_grid, 'aq', 'cell', const.N_max); % m/yr
 % Divide by R to get to 1/yr
 GIA_CS = GIA_N_CS / const.R; % 1 / yr
+% Zero out degrees 0 and 1 (conservation of mass & CM reference frame)
+GIA_CS(1:2, 1:2) = 0;
 
 % Remove GIA TVG from the GRACE TVG trend
 GRACE_tr_CS = vec2cs(nm', delta_C_tr', delta_S_tr');

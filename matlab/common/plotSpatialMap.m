@@ -52,6 +52,8 @@ end
 setm(gca, 'MLabelParallel', 'south');
 set(gca, 'FontSize', 14, 'FontWeight', 'bold');
 setm(gca, 'FontSize', 14, 'FontWeight', 'bold');
+tightmap;
+
 if strlength(title_str) > 0
     title(title_str, 'FontSize', 15, 'FontWeight', 'bold');
 end

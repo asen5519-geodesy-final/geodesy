@@ -70,6 +70,7 @@ plot(t, TWS_m, '.-', 'LineWidth', 1.2, ...
         'MarkerSize', 8, 'DisplayName', 'Basin kernel');
 grid on; box on;
 xlabel('Year');
+xlim([2002, 2026])
 ylabel('Mass change [m EWH]');
 title('A3.4 California TWS Mass Change (GIA-corrected, ref. 2002-2025 mean)');
 legend('Location', 'southwest');
@@ -129,13 +130,11 @@ title('A3.7 California Groundwater Storage Change (2006-2021)');
 legend('Location', 'southwest');
 
 %% 8. Central Valley groundwater storage volume change [km^3] (2006-2021)
-% Convert California-averaged GWS [m EWH] to total volume change [km^3]
-% Note that the California basin area needs to be used since that is what
-% the original TWS was computed over.
-GWS_vol_km3        = GWS        * 1e-3 * basinArea_km2;
-GWS_vol_smooth_km3 = GWS_smooth * 1e-3 * basinArea_km2;
-% We are now assuming all this water came from the Central Valley.
-% Note that we don't need the valley area needed, at least not yet.
+% Convert GWS [m EWH] to volume change [km^3] using the Central Valley area
+% (assuming groundwater storage changes occur exclusively in the Central Valley)
+A_CV_km2           = 47000; % Central Valley Aquifer area [km^2]
+GWS_vol_km3        = GWS        * 1e-3 * A_CV_km2;
+GWS_vol_smooth_km3 = GWS_smooth * 1e-3 * A_CV_km2;
 
 % Estimate total 2006-2021 groundwater loss (two different checks)
 % End point difference
